@@ -1,0 +1,27 @@
+# Python & virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+build/
+dist/
+
+# Testing, linting & Jupyter
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Large local-only generated datasets & experiment stores
+data/benchmark/
+mlruns/
+mlflow.db
+mlartifacts/
+
+# OS & temporary files
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
