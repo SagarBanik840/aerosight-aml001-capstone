@@ -1,8 +1,8 @@
 {
   "acquisition_mode": {
-    "air_quality": "live_api",
-    "weather": "live_api",
-    "advisory_rss": "live_rss"
+    "air_quality": "snapshot",
+    "weather": "snapshot",
+    "advisory_rss": "snapshot"
   },
   "advisory_bulletins_count": 100,
   "raw_inspection_summary": {

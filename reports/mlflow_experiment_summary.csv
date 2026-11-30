@@ -1,9 +1,9 @@
 run_name,classifier,selection,resampling,n_features_used,train_time_sec,accuracy,precision,recall,f1,roc_auc,pr_auc
-07_rf_smote_embedded,RandomForest,Embedded(SelectFromModel),SMOTE,31,5.89,0.9615,0.8544,0.9043,0.8786,0.9872,0.9435
-03_rf_baseline_no_smote,RandomForest,None,None,61,2.08,0.9643,0.9262,0.8347,0.8781,0.9884,0.9497
-05_rf_smote_filter,RandomForest,Filter(VT+Corr0.85),SMOTE,41,3.83,0.9615,0.8573,0.8999,0.8781,0.9832,0.9383
-04_rf_smote_full,RandomForest,None,SMOTE,61,4.77,0.9604,0.8593,0.8881,0.8735,0.9862,0.9391
-06_rf_smote_rfe,RandomForest,Wrapper(RFE-12),SMOTE,12,15.59,0.952,0.8033,0.9111,0.8538,0.9798,0.9298
-01_logreg_baseline_no_smote,LogisticRegression,None,None,61,0.85,0.8988,0.6162,0.908,0.7342,0.9719,0.8943
-02_logreg_smote,LogisticRegression,None,SMOTE,61,1.75,0.8652,0.5347,0.9584,0.6864,0.9747,0.9006
-08_logreg_smote_pca90,LogisticRegression,PCA(0.90),SMOTE,17,0.53,0.8722,0.5516,0.9062,0.6858,0.9569,0.8512
+07_rf_smote_embedded,RandomForest,Embedded(SelectFromModel),SMOTE,31,5.86,0.9615,0.8544,0.9043,0.8786,0.9872,0.9435
+03_rf_baseline_no_smote,RandomForest,None,None,61,2.05,0.9643,0.9262,0.8347,0.8781,0.9884,0.9497
+05_rf_smote_filter,RandomForest,Filter(VT+Corr0.85),SMOTE,41,3.78,0.9615,0.8573,0.8999,0.8781,0.9832,0.9383
+04_rf_smote_full,RandomForest,None,SMOTE,61,4.69,0.9604,0.8593,0.8881,0.8735,0.9862,0.9391
+06_rf_smote_rfe,RandomForest,Wrapper(RFE-12),SMOTE,12,15.58,0.952,0.8033,0.9111,0.8538,0.9798,0.9298
+01_logreg_baseline_no_smote,LogisticRegression,None,None,61,0.9,0.8988,0.6162,0.908,0.7342,0.9719,0.8943
+02_logreg_smote,LogisticRegression,None,SMOTE,61,1.74,0.8652,0.5347,0.9584,0.6864,0.9747,0.9006
+08_logreg_smote_pca90,LogisticRegression,PCA(0.90),SMOTE,17,0.5,0.8722,0.5516,0.9062,0.6858,0.9569,0.8512

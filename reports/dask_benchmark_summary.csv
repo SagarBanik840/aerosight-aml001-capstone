@@ -1,0 +1,3 @@
+engine,rows_processed,partitions,csv_footprint_mb,wall_time_sec,peak_python_ram_mb,parity_verified
+Pandas (Eager Single-Thread),1000000,8,91.26,0.738,160.68,True
+Dask DataFrame (Lazy Parallel .compute()),1000000,8,91.26,3.051,327.69,True
