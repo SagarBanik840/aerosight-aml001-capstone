@@ -1,0 +1,242 @@
+{
+  "total_observations": 52416,
+  "overall_severe_rate_pct": 17.65,
+  "univariate": {
+    "us_aqi": {
+      "mean": 174.36,
+      "median": 128.0,
+      "std": 217.18,
+      "iqr": 104.0,
+      "skewness": 4.64,
+      "min": 18.0,
+      "max": 2361.0
+    },
+    "pm2_5": {
+      "mean": 57.91,
+      "median": 41.7,
+      "std": 52.64,
+      "iqr": 59.6,
+      "skewness": 1.89,
+      "min": 0.5,
+      "max": 683.6
+    },
+    "pm10": {
+      "mean": 138.16,
+      "median": 51.5,
+      "std": 274.21,
+      "iqr": 85.9,
+      "skewness": 4.88,
+      "min": 0.5,
+      "max": 3270.8
+    },
+    "dust": {
+      "mean": 155.77,
+      "median": 8.0,
+      "std": 477.74,
+      "iqr": 33.0,
+      "skewness": 5.24,
+      "min": 0.0,
+      "max": 8759.0
+    },
+    "carbon_monoxide": {
+      "mean": 593.91,
+      "median": 455.0,
+      "std": 485.49,
+      "iqr": 433.0,
+      "skewness": 2.73,
+      "min": 86.0,
+      "max": 5628.0
+    },
+    "temperature_2m": {
+      "mean": 25.8,
+      "median": 26.5,
+      "std": 5.89,
+      "iqr": 7.1,
+      "skewness": -0.45,
+      "min": 2.1,
+      "max": 44.4
+    },
+    "relative_humidity_2m": {
+      "mean": 64.77,
+      "median": 68.0,
+      "std": 22.2,
+      "iqr": 36.0,
+      "skewness": -0.44,
+      "min": 9.0,
+      "max": 100.0
+    },
+    "wind_speed_10m": {
+      "mean": 8.52,
+      "median": 8.0,
+      "std": 4.6,
+      "iqr": 6.4,
+      "skewness": 0.71,
+      "min": 0.0,
+      "max": 34.6
+    }
+  },
+  "station_summary": {
+    "Gurugram": {
+      "observations": 8736,
+      "mean_aqi": 411.66,
+      "median_aqi": 200.0,
+      "max_aqi": 2361.0,
+      "mean_pm25": 109.22,
+      "mean_wind": 8.09,
+      "severe_hours": 4379,
+      "severe_rate_pct": 50.13
+    },
+    "Delhi": {
+      "observations": 8736,
+      "mean_aqi": 222.14,
+      "median_aqi": 176.0,
+      "max_aqi": 961.0,
+      "mean_pm25": 88.86,
+      "mean_wind": 6.6,
+      "severe_hours": 2948,
+      "severe_rate_pct": 33.75
+    },
+    "Kolkata": {
+      "observations": 8736,
+      "mean_aqi": 132.3,
+      "median_aqi": 131.0,
+      "max_aqi": 285.0,
+      "mean_pm25": 61.07,
+      "mean_wind": 7.11,
+      "severe_hours": 1061,
+      "severe_rate_pct": 12.15
+    },
+    "Mumbai": {
+      "observations": 8736,
+      "mean_aqi": 113.8,
+      "median_aqi": 92.0,
+      "max_aqi": 300.0,
+      "mean_pm25": 37.4,
+      "mean_wind": 9.56,
+      "severe_hours": 866,
+      "severe_rate_pct": 9.91
+    },
+    "Bengaluru": {
+      "observations": 8736,
+      "mean_aqi": 78.08,
+      "median_aqi": 74.0,
+      "max_aqi": 189.0,
+      "mean_pm25": 22.88,
+      "mean_wind": 10.45,
+      "severe_hours": 0,
+      "severe_rate_pct": 0.0
+    },
+    "Pune": {
+      "observations": 8736,
+      "mean_aqi": 88.19,
+      "median_aqi": 86.0,
+      "max_aqi": 184.0,
+      "mean_pm25": 28.01,
+      "mean_wind": 9.32,
+      "severe_hours": 0,
+      "severe_rate_pct": 0.0
+    }
+  },
+  "corr_with_us_aqi": {
+    "us_aqi": 1.0,
+    "pm10": 0.812,
+    "dust": 0.793,
+    "pm2_5": 0.609,
+    "temperature_2m": 0.128,
+    "carbon_monoxide": 0.102,
+    "wind_speed_10m": -0.004,
+    "relative_humidity_2m": -0.262
+  },
+  "crosstab_station_aqi_band": {
+    "Extreme Dust/Smog >500": {
+      "Bengaluru": 0,
+      "Delhi": 561,
+      "Gurugram": 2233,
+      "Kolkata": 0,
+      "Mumbai": 0,
+      "Pune": 0
+    },
+    "Good": {
+      "Bengaluru": 1952,
+      "Delhi": 0,
+      "Gurugram": 0,
+      "Kolkata": 117,
+      "Mumbai": 176,
+      "Pune": 1932
+    },
+    "Hazardous": {
+      "Bengaluru": 0,
+      "Delhi": 765,
+      "Gurugram": 707,
+      "Kolkata": 0,
+      "Mumbai": 0,
+      "Pune": 0
+    },
+    "Moderate": {
+      "Bengaluru": 4661,
+      "Delhi": 354,
+      "Gurugram": 359,
+      "Kolkata": 3173,
+      "Mumbai": 4503,
+      "Pune": 3448
+    },
+    "Unhealthy": {
+      "Bengaluru": 218,
+      "Delhi": 4342,
+      "Gurugram": 3189,
+      "Kolkata": 2733,
+      "Mumbai": 1724,
+      "Pune": 991
+    },
+    "Unhealthy for Sensitive Groups": {
+      "Bengaluru": 1905,
+      "Delhi": 1143,
+      "Gurugram": 857,
+      "Kolkata": 1687,
+      "Mumbai": 1479,
+      "Pune": 2365
+    },
+    "Very Unhealthy": {
+      "Bengaluru": 0,
+      "Delhi": 1571,
+      "Gurugram": 1391,
+      "Kolkata": 1026,
+      "Mumbai": 854,
+      "Pune": 0
+    }
+  },
+  "multivariate_station_season_mean_aqi": {
+    "Monsoon": {
+      "Bengaluru": 46.9,
+      "Delhi": 205.9,
+      "Gurugram": 310.2,
+      "Kolkata": 90.6,
+      "Mumbai": 64.5,
+      "Pune": 44.3
+    },
+    "Post-Monsoon": {
+      "Bengaluru": 83.2,
+      "Delhi": 179.7,
+      "Gurugram": 216.0,
+      "Kolkata": 157.0,
+      "Mumbai": 179.9,
+      "Pune": 113.3
+    },
+    "Pre-Monsoon": {
+      "Bengaluru": 95.3,
+      "Delhi": 300.3,
+      "Gurugram": 884.5,
+      "Kolkata": 106.6,
+      "Mumbai": 94.8,
+      "Pune": 94.8
+    },
+    "Winter": {
+      "Bengaluru": 99.2,
+      "Delhi": 192.5,
+      "Gurugram": 196.3,
+      "Kolkata": 198.6,
+      "Mumbai": 155.9,
+      "Pune": 124.2
+    }
+  }
+}
