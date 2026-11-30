@@ -311,7 +311,7 @@ class DashboardBuilder:
         fig, ax = plt.subplots(figsize=(10.5, 5.6), dpi=200)
         sns.heatmap(pivot_hm, cmap="YlOrRd", annot=False, cbar_kws={"label": "Mean US AQI"}, ax=ax)
         ax.set_title(
-            "Nocturnal & Early-Morning Hours (21:00–08:00) Peak in Winter Months Due to Thermal Inversions",
+            "Pre-Monsoon Dust (Mar–May) Dominates Scale While Post-Monsoon/Winter Shows Evening-Morning Elevation",
             fontweight="bold",
             pad=12,
         )
