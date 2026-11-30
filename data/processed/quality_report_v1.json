@@ -1,0 +1,219 @@
+{
+  "acquisition_mode": {
+    "air_quality": "live_api",
+    "weather": "live_api",
+    "advisory_rss": "live_rss"
+  },
+  "advisory_bulletins_count": 100,
+  "raw_inspection_summary": {
+    "shape": [
+      52416,
+      27
+    ],
+    "total_nulls": 0,
+    "duplicate_keys": 0
+  },
+  "cleaning_stats": {
+    "rows_in": 52416,
+    "rows_out": 52416,
+    "string_values_coerced_nan": 0,
+    "quarantined_invalid_rows": 0,
+    "duplicates_removed": 0,
+    "missing_imputed": 0,
+    "extreme_aqi_gt_500_count": 2794,
+    "outlier_audit": {
+      "pm2_5": {
+        "q1": 20.0,
+        "q3": 79.6,
+        "iqr": 59.6,
+        "iqr_lower": -69.4,
+        "iqr_upper": 169.0,
+        "iqr_outlier_count": 2366,
+        "iqr_outlier_pct": 4.51,
+        "mean": 57.907,
+        "std": 52.644,
+        "z_outlier_count": 876,
+        "z_outlier_pct": 1.67,
+        "max_observed": 683.6
+      },
+      "pm10": {
+        "q1": 28.2,
+        "q3": 114.1,
+        "iqr": 85.9,
+        "iqr_lower": -100.65,
+        "iqr_upper": 242.95,
+        "iqr_outlier_count": 6632,
+        "iqr_outlier_pct": 12.65,
+        "mean": 138.163,
+        "std": 274.209,
+        "z_outlier_count": 1323,
+        "z_outlier_pct": 2.52,
+        "max_observed": 3270.8
+      },
+      "dust": {
+        "q1": 2.0,
+        "q3": 35.0,
+        "iqr": 33.0,
+        "iqr_lower": -47.5,
+        "iqr_upper": 84.5,
+        "iqr_outlier_count": 9446,
+        "iqr_outlier_pct": 18.02,
+        "mean": 155.774,
+        "std": 477.739,
+        "z_outlier_count": 1320,
+        "z_outlier_pct": 2.52,
+        "max_observed": 8759.0
+      },
+      "carbon_monoxide": {
+        "q1": 292.0,
+        "q3": 725.0,
+        "iqr": 433.0,
+        "iqr_lower": -357.5,
+        "iqr_upper": 1374.5,
+        "iqr_outlier_count": 3356,
+        "iqr_outlier_pct": 6.4,
+        "mean": 593.908,
+        "std": 485.486,
+        "z_outlier_count": 1117,
+        "z_outlier_pct": 2.13,
+        "max_observed": 5628.0
+      },
+      "us_aqi": {
+        "q1": 75.0,
+        "q3": 179.0,
+        "iqr": 104.0,
+        "iqr_lower": -81.0,
+        "iqr_upper": 335.0,
+        "iqr_outlier_count": 3892,
+        "iqr_outlier_pct": 7.43,
+        "mean": 174.36,
+        "std": 217.182,
+        "z_outlier_count": 1363,
+        "z_outlier_pct": 2.6,
+        "max_observed": 2361.0
+      }
+    }
+  },
+  "quality_gate": {
+    "all_passed": true,
+    "row_count": 52416,
+    "dimensions": {
+      "completeness": {
+        "passed": true,
+        "detail": "total_required_nulls=0"
+      },
+      "uniqueness": {
+        "passed": true,
+        "detail": "duplicate_composite_keys=0"
+      },
+      "consistency": {
+        "passed": true,
+        "detail": "unformatted_station_names=0, invalid_regions=0, datetime_dtype=True"
+      },
+      "validity": {
+        "passed": true,
+        "detail": "non_numeric_cols=[], station_ids_valid=True, negative_violations=0, rh_ok=True, cloud_ok=True, temp_ok=True"
+      },
+      "accuracy": {
+        "passed": true,
+        "detail": "pm25_gt_pm10_tol=1, dew_gt_temp_tol=0, gust_lt_wind_tol=74, consistency_rate=0.9986"
+      },
+      "timeliness": {
+        "passed": true,
+        "detail": "span=2025-12-01 00:00:00..2026-11-29 23:00:00, per_station_hours={'STN_BLR': 8736, 'STN_DEL': 8736, 'STN_GGN': 8736, 'STN_KOL': 8736, 'STN_MUM': 8736, 'STN_PUN': 8736}"
+      }
+    }
+  },
+  "quarantine_harness": {
+    "raw_payload_passed": false,
+    "failed_dimensions": [
+      "completeness",
+      "uniqueness",
+      "consistency",
+      "validity",
+      "accuracy"
+    ],
+    "cleaning_stats": {
+      "rows_in": 14,
+      "rows_out": 11,
+      "string_values_coerced_nan": 1,
+      "quarantined_invalid_rows": 2,
+      "duplicates_removed": 1,
+      "missing_imputed": 3,
+      "extreme_aqi_gt_500_count": 0,
+      "outlier_audit": {
+        "pm2_5": {
+          "q1": 7.9,
+          "q3": 9.3,
+          "iqr": 1.4,
+          "iqr_lower": 5.8,
+          "iqr_upper": 11.4,
+          "iqr_outlier_count": 1,
+          "iqr_outlier_pct": 9.09,
+          "mean": 8.945,
+          "std": 1.63,
+          "z_outlier_count": 0,
+          "z_outlier_pct": 0.0,
+          "max_observed": 13.0
+        },
+        "pm10": {
+          "q1": 7.6,
+          "q3": 9.4,
+          "iqr": 1.8,
+          "iqr_lower": 4.9,
+          "iqr_upper": 12.1,
+          "iqr_outlier_count": 1,
+          "iqr_outlier_pct": 9.09,
+          "mean": 8.782,
+          "std": 1.856,
+          "z_outlier_count": 0,
+          "z_outlier_pct": 0.0,
+          "max_observed": 13.1
+        },
+        "dust": {
+          "q1": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "iqr_lower": 0.0,
+          "iqr_upper": 0.0,
+          "iqr_outlier_count": 0,
+          "iqr_outlier_pct": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "z_outlier_count": 0,
+          "z_outlier_pct": 0.0,
+          "max_observed": 0.0
+        },
+        "carbon_monoxide": {
+          "q1": 325.0,
+          "q3": 401.0,
+          "iqr": 76.0,
+          "iqr_lower": 211.0,
+          "iqr_upper": 515.0,
+          "iqr_outlier_count": 0,
+          "iqr_outlier_pct": 0.0,
+          "mean": 366.0,
+          "std": 50.871,
+          "z_outlier_count": 0,
+          "z_outlier_pct": 0.0,
+          "max_observed": 447.0
+        },
+        "us_aqi": {
+          "q1": 53.0,
+          "q3": 53.0,
+          "iqr": 0.0,
+          "iqr_lower": 53.0,
+          "iqr_upper": 53.0,
+          "iqr_outlier_count": 1,
+          "iqr_outlier_pct": 9.09,
+          "mean": 53.091,
+          "std": 0.287,
+          "z_outlier_count": 1,
+          "z_outlier_pct": 9.09,
+          "max_observed": 54.0
+        }
+      }
+    },
+    "clean_rows_retained": 11
+  }
+}

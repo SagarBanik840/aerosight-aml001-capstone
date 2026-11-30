@@ -1,0 +1,45 @@
+[project]
+name = "vayupulse"
+version = "1.0.0"
+description = "VayuPulse: Indian Metro Air Quality & 6-Hour Severe Smog Early-Warning Platform (AML001 Capstone)"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+authors = [
+    { name = "Sagar Banik", email = "baniks886@gmail.com" },
+]
+dependencies = [
+    "pandas>=2.2,<2.3",
+    "numpy>=1.26,<2.2",
+    "scipy>=1.13,<1.16",
+    "requests>=2.32",
+    "sqlalchemy>=2.0",
+    "pyarrow>=17.0",
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+    "plotly>=5.24",
+    "scikit-learn>=1.5,<1.7",
+    "imbalanced-learn>=0.12,<0.14",
+    "mlflow>=2.16,<3.0",
+    "joblib>=1.4",
+    "dask[dataframe]>=2024.8",
+    "umap-learn>=0.5.6",
+    "ydata-profiling>=4.12",
+    "setuptools>=70.0,<81.0",
+    "streamlit>=1.39",
+    "weasyprint>=62.0",
+    "jupyter>=1.1",
+    "ipykernel>=6.29",
+    "nbconvert>=7.16",
+    "pytest>=8.3",
+]
+
+[build-system]
+requires = ["setuptools>=70.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

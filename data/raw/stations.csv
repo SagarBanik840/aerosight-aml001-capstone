@@ -1,0 +1,7 @@
+station_id,station_name,latitude,longitude,region,climate_zone
+STN_GGN,Gurugram,28.4595,77.0266,North-NCR,Semi-Arid
+STN_DEL,Delhi,28.6139,77.209,North-NCR,Semi-Arid
+STN_MUM,Mumbai,19.076,72.8777,West,Coastal
+STN_BLR,Bengaluru,12.9716,77.5946,South,Tropical Savanna
+STN_PUN,Pune,18.5204,73.8567,West,Tropical Savanna
+STN_KOL,Kolkata,22.5726,88.3639,East,Humid Subtropical
