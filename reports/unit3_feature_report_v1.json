@@ -1,0 +1,205 @@
+{
+  "rows_engineered": 52236,
+  "train_rows": 41784,
+  "test_rows": 10452,
+  "cutoff_timestamp": "2026-09-18 04:00:00",
+  "train_positive_rate_pct": 18.23,
+  "test_positive_rate_pct": 15.39,
+  "encoding_scaling_diagnostics": {
+    "label_encoding_classes": {
+      "Bengaluru": 0,
+      "Delhi": 1,
+      "Gurugram": 2,
+      "Kolkata": 3,
+      "Mumbai": 4,
+      "Pune": 5
+    },
+    "label_encoded_unique_ints": 6,
+    "one_hot_full_cols": 6,
+    "one_hot_drop_first_cols": 5,
+    "dummy_trap_col_names_dropped_one": [
+      "station_name_Delhi",
+      "station_name_Gurugram",
+      "station_name_Kolkata",
+      "station_name_Mumbai",
+      "station_name_Pune"
+    ],
+    "minmax_range_check": {
+      "pm2_5": [
+        0.0,
+        1.0
+      ],
+      "us_aqi": [
+        0.0,
+        1.0
+      ],
+      "wind_speed_10m": [
+        0.0,
+        1.0
+      ],
+      "temperature_2m": [
+        0.0,
+        1.0
+      ]
+    },
+    "standard_scaler_mean_std": {
+      "pm2_5": [
+        -0.0,
+        1.0
+      ],
+      "us_aqi": [
+        -0.0,
+        1.0
+      ],
+      "wind_speed_10m": [
+        0.0,
+        1.0
+      ],
+      "temperature_2m": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "math_transform_skewness": [
+    {
+      "feature": "pm2_5",
+      "raw_skewness": 1.985,
+      "log1p_skewness": -0.233,
+      "boxcox_skewness": -0.018,
+      "boxcox_lambda": 0.1007
+    },
+    {
+      "feature": "pm10",
+      "raw_skewness": 4.48,
+      "log1p_skewness": 0.586,
+      "boxcox_skewness": -0.004,
+      "boxcox_lambda": -0.1563
+    },
+    {
+      "feature": "dust",
+      "raw_skewness": 4.756,
+      "log1p_skewness": 0.929,
+      "boxcox_skewness": 0.137,
+      "boxcox_lambda": -0.2206
+    },
+    {
+      "feature": "carbon_monoxide",
+      "raw_skewness": 2.543,
+      "log1p_skewness": 0.251,
+      "boxcox_skewness": 0.012,
+      "boxcox_lambda": -0.1385
+    }
+  ],
+  "text_intelligence": {
+    "bulletins_analyzed": 100,
+    "bow_vocab_size": 300,
+    "tfidf_vocab_size": 300,
+    "top_terms": [
+      {
+        "term": "delhi",
+        "mean_tfidf_weight": 0.09646106675676688,
+        "bow_raw_count": 95
+      },
+      {
+        "term": "air",
+        "mean_tfidf_weight": 0.09249806643399604,
+        "bow_raw_count": 69
+      },
+      {
+        "term": "quality",
+        "mean_tfidf_weight": 0.08713098346586874,
+        "bow_raw_count": 52
+      },
+      {
+        "term": "air quality",
+        "mean_tfidf_weight": 0.08713098346586874,
+        "bow_raw_count": 52
+      },
+      {
+        "term": "aqi",
+        "mean_tfidf_weight": 0.08053370785391459,
+        "bow_raw_count": 52
+      },
+      {
+        "term": "poor",
+        "mean_tfidf_weight": 0.07896445085620926,
+        "bow_raw_count": 49
+      },
+      {
+        "term": "delhi air",
+        "mean_tfidf_weight": 0.060664166905660025,
+        "bow_raw_count": 27
+      },
+      {
+        "term": "delhi aqi",
+        "mean_tfidf_weight": 0.05174816880471625,
+        "bow_raw_count": 17
+      },
+      {
+        "term": "pollution",
+        "mean_tfidf_weight": 0.043151530323454625,
+        "bow_raw_count": 18
+      },
+      {
+        "term": "diwali",
+        "mean_tfidf_weight": 0.042692944629293614,
+        "bow_raw_count": 17
+      }
+    ],
+    "station_mentions": {
+      "Gurugram": 1,
+      "Delhi": 97,
+      "Mumbai": 0,
+      "Bengaluru": 0,
+      "Pune": 0,
+      "Kolkata": 1
+    }
+  },
+  "resampling_benchmark": [
+    {
+      "strategy": "No Resampling (Baseline)",
+      "train_neg_0": 34167,
+      "train_pos_1": 7617,
+      "accuracy": 0.8988,
+      "precision": 0.6162,
+      "recall": 0.908,
+      "f1": 0.7342,
+      "roc_auc": 0.9719,
+      "pr_auc": 0.8943
+    },
+    {
+      "strategy": "RandomOverSampler (Train Only)",
+      "train_neg_0": 34167,
+      "train_pos_1": 34167,
+      "accuracy": 0.8591,
+      "precision": 0.5231,
+      "recall": 0.9584,
+      "f1": 0.6768,
+      "roc_auc": 0.9739,
+      "pr_auc": 0.8982
+    },
+    {
+      "strategy": "RandomUnderSampler (Train Only)",
+      "train_neg_0": 7617,
+      "train_pos_1": 7617,
+      "accuracy": 0.8644,
+      "precision": 0.5333,
+      "recall": 0.9559,
+      "f1": 0.6846,
+      "roc_auc": 0.9738,
+      "pr_auc": 0.8973
+    },
+    {
+      "strategy": "SMOTE (Train Only)",
+      "train_neg_0": 34167,
+      "train_pos_1": 34167,
+      "accuracy": 0.8652,
+      "precision": 0.5347,
+      "recall": 0.9584,
+      "f1": 0.6864,
+      "roc_auc": 0.9747,
+      "pr_auc": 0.9006
+    }
+  ]
+}
