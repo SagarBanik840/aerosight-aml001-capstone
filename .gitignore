@@ -27,7 +27,8 @@ mlartifacts/
 Thumbs.db
 
 
-/home/sagar/Projects/Zosima/Data\ Visualization/CapStone_Project/Project/BUILD_PLAN.md
-/home/sagar/Projects/Zosima/Data\ Visualization/CapStone_Project/Project/GLOSSARY.md
-/home/sagar/Projects/Zosima/Data\ Visualization/CapStone_Project/Project/SPEC.md
+# Local planning docs (kept locally, not tracked on GitHub)
+/BUILD_PLAN.md
+/GLOSSARY.md
+/SPEC.md
 
