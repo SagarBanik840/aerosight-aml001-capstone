@@ -25,3 +25,8 @@ mlartifacts/
 *.bak
 .DS_Store
 Thumbs.db
+
+
+SPEC.md
+BUILD_PLAN.md
+GLOSSARY.md
