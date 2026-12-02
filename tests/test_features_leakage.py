@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-from vayupulse.config import (
+from aerosight.config import (
     AQI_ALERT_THRESHOLD,
     CATEGORICAL_FEATURES,
     DATA_ML_DIR,

@@ -8,7 +8,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from vayupulse.config import (
+from aerosight.config import (
     ALLOWED_REGIONS,
     ALLOWED_STATION_IDS,
     ALLOWED_STATION_NAMES,
@@ -23,7 +23,7 @@ from vayupulse.config import (
     WEATHER_VARS,
     WMO_WEATHER_MAP,
 )
-from vayupulse.ingest import DataToolkit
+from aerosight.ingest import DataToolkit
 
 OUTLIER_AUDIT_COLS = ["pm2_5", "pm10", "dust", "carbon_monoxide", "us_aqi"]
 NON_NEGATIVE_VARS = [

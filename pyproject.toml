@@ -1,7 +1,7 @@
 [project]
-name = "vayupulse"
+name = "aerosight"
 version = "1.0.0"
-description = "VayuPulse: Indian Metro Air Quality & 6-Hour Severe Smog Early-Warning Platform (AML001 Capstone)"
+description = "AeroSight: Indian Metro Air Quality & 6-Hour Severe Smog Early-Warning Platform (AML001 Capstone)"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 authors = [

@@ -1,4 +1,4 @@
-"""VayuPulse Interactive BI-Slicer Dashboard & Live 6-Hour Severe Smog Predictor (Streamlit)."""
+"""AeroSight Interactive BI-Slicer Dashboard & Live 6-Hour Severe Smog Predictor (Streamlit)."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from vayupulse.config import (
+from aerosight.config import (
     ALERT_RED,
     AQI_ALERT_THRESHOLD,
     CATEGORICAL_FEATURES,
@@ -28,7 +28,7 @@ from vayupulse.config import (
 )
 
 st.set_page_config(
-    page_title="VayuPulse | Indian Metro Air Quality & 6h Smog Early Warning",
+    page_title="AeroSight | Indian Metro Air Quality & 6h Smog Early Warning",
     page_icon="🌫️",
     layout="wide",
 )
@@ -60,7 +60,7 @@ def load_champion():
 df = load_observations()
 champion_pipe, model_card = load_champion()
 
-st.title("VayuPulse — Indian Metro Air Quality & 6-Hour Severe Smog Early-Warning Platform")
+st.title("AeroSight — Indian Metro Air Quality & 6-Hour Severe Smog Early-Warning Platform")
 st.caption(
     "AML001 Capstone Project | Sagar Banik (2601060038) · BCA AI & DS Sem I, KRMU Gurugram | "
     "Data: Open-Meteo Air Quality & Weather Archive (Dec 2025 – Nov 2026)"
@@ -196,7 +196,7 @@ with tab1:
 
 with tab2:
     if champion_pipe is None:
-        st.info("Train and serialize the Champion Pipeline in Milestone 4 (`python -m vayupulse.cli train`) to enable live inference.")
+        st.info("Train and serialize the Champion Pipeline in Milestone 4 (`python -m aerosight.cli train`) to enable live inference.")
     else:
         st.subheader(f"Live Inference Using `{model_card['champion_run_name']}` (`champion_pipeline.joblib`)")
         preset = st.radio(

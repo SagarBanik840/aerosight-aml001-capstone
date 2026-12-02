@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from vayupulse.config import (
+from aerosight.config import (
     AQI_ALERT_THRESHOLD,
     DATA_BENCHMARK_DIR,
     DATA_PROCESSED_DIR,
@@ -185,7 +185,7 @@ def run_dask_benchmark(
     fig.text(
         0.5,
         -0.02,
-        f"Source: Partitioned VayuPulse schema (n = {target_rows:,} rows). Numerical output parity verified via np.allclose.",
+        f"Source: Partitioned AeroSight schema (n = {target_rows:,} rows). Numerical output parity verified via np.allclose.",
         ha="center",
         fontsize=8.5,
         color="#555555",

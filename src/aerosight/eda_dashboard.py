@@ -16,7 +16,7 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import seaborn as sns
 
-from vayupulse.config import (
+from aerosight.config import (
     ALERT_RED,
     AQI_ALERT_THRESHOLD,
     DATA_PROCESSED_DIR,
@@ -139,7 +139,7 @@ class DashboardBuilder:
         ]
         profile = ProfileReport(
             self.df[profile_cols],
-            title="VayuPulse — 12-Month Indian Metro Air Quality Automated Profile",
+            title="AeroSight — 12-Month Indian Metro Air Quality Automated Profile",
             minimal=True,
         )
         profile.to_file(target)
@@ -357,7 +357,7 @@ class DashboardBuilder:
         model_card: dict[str, Any] | None = None,
     ) -> Path:
         """Build standalone interactive Plotly HTML Executive Dashboard (5-Second Rule + 2x2 Grid)."""
-        target = out_path or (REPORTS_DIR / "vayupulse_dashboard.html")
+        target = out_path or (REPORTS_DIR / "aerosight_dashboard.html")
         target.parent.mkdir(parents=True, exist_ok=True)
 
         if model_card is None:
@@ -496,7 +496,7 @@ class DashboardBuilder:
             template="plotly_white",
             title={
                 "text": (
-                    "<b>VayuPulse Executive Air-Quality Dashboard</b>"
+                    "<b>AeroSight Executive Air-Quality Dashboard</b>"
                     f"<br><span style='font-size:13px;color:#4A5568;'>"
                     f"<b>KPIs:</b> Observations = {total_obs:,}  |  Severe Alert Rate = {overall_rate:.1f}%  |  "
                     f"Peak Station = {peak_station} (Max AQI {peak_aqi:,.0f})  |  {kpi_model_str}</span>"

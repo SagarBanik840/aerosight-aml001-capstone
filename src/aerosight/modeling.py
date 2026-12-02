@@ -44,7 +44,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from vayupulse.config import (
+from aerosight.config import (
     ALERT_RED,
     CATEGORICAL_FEATURES,
     DATA_ML_DIR,
@@ -60,7 +60,7 @@ from vayupulse.config import (
     STATION_COLORS,
     TARGET_COL,
 )
-from vayupulse.eda_dashboard import DashboardBuilder
+from aerosight.eda_dashboard import DashboardBuilder
 
 
 class CorrelationFilter(BaseEstimator, TransformerMixin):
@@ -425,7 +425,7 @@ def run_mlflow_experiments(train_df: pd.DataFrame, test_df: pd.DataFrame) -> dic
     ]
 
     mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
-    mlflow.set_experiment("VayuPulse_Severe_Smog_6h")
+    mlflow.set_experiment("AeroSight_Severe_Smog_6h")
 
     records: list[dict[str, Any]] = []
     fitted_pipes: dict[str, Any] = {}

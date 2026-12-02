@@ -1,4 +1,4 @@
-"""Central configuration, schemas, station metadata, and feature definitions for VayuPulse."""
+"""Central configuration, schemas, station metadata, and feature definitions for AeroSight."""
 
 from pathlib import Path
 

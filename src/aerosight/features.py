@@ -30,7 +30,7 @@ from sklearn.metrics import (
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import LabelEncoder, MinMaxScaler, OneHotEncoder, StandardScaler
 
-from vayupulse.config import (
+from aerosight.config import (
     ALERT_RED,
     ALLOWED_STATION_NAMES,
     AQI_ALERT_THRESHOLD,

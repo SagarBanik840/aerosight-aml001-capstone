@@ -3,11 +3,68 @@ revision = 5
 requires-python = ">=3.11, <3.13"
 resolution-markers = [
     "python_full_version >= '3.12' and sys_platform != 'win32'",
-    "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform != 'win32'",
-    "python_full_version < '3.11.5' and sys_platform != 'win32'",
     "python_full_version >= '3.12' and sys_platform == 'win32'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform != 'win32'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32'",
+    "python_full_version < '3.11.5' and sys_platform != 'win32'",
     "python_full_version < '3.11.5' and sys_platform == 'win32'",
+]
+
+[[package]]
+name = "aerosight"
+version = "1.0.0"
+source = { editable = "." }
+dependencies = [
+    { name = "dask", extra = ["dataframe"] },
+    { name = "imbalanced-learn" },
+    { name = "ipykernel" },
+    { name = "joblib" },
+    { name = "jupyter" },
+    { name = "matplotlib" },
+    { name = "mlflow" },
+    { name = "nbconvert" },
+    { name = "numpy" },
+    { name = "pandas" },
+    { name = "plotly" },
+    { name = "pyarrow" },
+    { name = "pytest" },
+    { name = "requests" },
+    { name = "scikit-learn" },
+    { name = "scipy" },
+    { name = "seaborn" },
+    { name = "setuptools" },
+    { name = "sqlalchemy" },
+    { name = "streamlit" },
+    { name = "umap-learn" },
+    { name = "weasyprint" },
+    { name = "ydata-profiling" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "dask", extras = ["dataframe"], specifier = ">=2024.8" },
+    { name = "imbalanced-learn", specifier = ">=0.12,<0.14" },
+    { name = "ipykernel", specifier = ">=6.29" },
+    { name = "joblib", specifier = ">=1.4" },
+    { name = "jupyter", specifier = ">=1.1" },
+    { name = "matplotlib", specifier = ">=3.9" },
+    { name = "mlflow", specifier = ">=2.16,<3.0" },
+    { name = "nbconvert", specifier = ">=7.16" },
+    { name = "numpy", specifier = ">=1.26,<2.2" },
+    { name = "pandas", specifier = ">=2.2,<2.3" },
+    { name = "plotly", specifier = ">=5.24" },
+    { name = "pyarrow", specifier = ">=17.0" },
+    { name = "pytest", specifier = ">=8.3" },
+    { name = "requests", specifier = ">=2.32" },
+    { name = "scikit-learn", specifier = ">=1.5,<1.7" },
+    { name = "scipy", specifier = ">=1.13,<1.16" },
+    { name = "seaborn", specifier = ">=0.13" },
+    { name = "setuptools", specifier = ">=70.0,<81.0" },
+    { name = "sqlalchemy", specifier = ">=2.0" },
+    { name = "streamlit", specifier = ">=1.39" },
+    { name = "umap-learn", specifier = ">=0.5.6" },
+    { name = "weasyprint", specifier = ">=62.0" },
+    { name = "ydata-profiling", specifier = ">=4.12" },
 ]
 
 [[package]]
@@ -437,8 +494,8 @@ version = "1.3.3"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform != 'win32'",
-    "python_full_version < '3.11.5' and sys_platform != 'win32'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32'",
+    "python_full_version < '3.11.5' and sys_platform != 'win32'",
     "python_full_version < '3.11.5' and sys_platform == 'win32'",
 ]
 dependencies = [
@@ -1756,8 +1813,8 @@ version = "3.6.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform != 'win32'",
-    "python_full_version < '3.11.5' and sys_platform != 'win32'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32'",
+    "python_full_version < '3.11.5' and sys_platform != 'win32'",
     "python_full_version < '3.11.5' and sys_platform == 'win32'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/6a/51/63fe664f3908c97be9d2e4f1158eb633317598cfa6e1fc14af5383f17512/networkx-3.6.1.tar.gz", hash = "sha256:26b7c357accc0c8cde558ad486283728b65b6a95d85ee1cd66bafab4c8168509", size = 2517025, upload-time = "2025-12-08T17:02:39.908Z" }
@@ -2164,8 +2221,8 @@ version = "1.30"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform != 'win32'",
-    "python_full_version < '3.11.5' and sys_platform != 'win32'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32'",
+    "python_full_version < '3.11.5' and sys_platform != 'win32'",
     "python_full_version < '3.11.5' and sys_platform == 'win32'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/dd/7f/9998706bc516bdd664ccf929a1da6c6e5ee06e48f723ce45aae7cf3ff36e/puremagic-1.30.tar.gz", hash = "sha256:f9ff7ac157d54e9cf3bff1addfd97233548e75e685282d84ae11e7ffee1614c9", size = 314785, upload-time = "2025-07-04T18:48:36.061Z" }
@@ -2436,8 +2493,8 @@ version = "1.9.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform != 'win32'",
-    "python_full_version < '3.11.5' and sys_platform != 'win32'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32'",
+    "python_full_version < '3.11.5' and sys_platform != 'win32'",
     "python_full_version < '3.11.5' and sys_platform == 'win32'",
 ]
 dependencies = [
@@ -2841,8 +2898,8 @@ version = "4.1.3"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.12' and sys_platform != 'win32'",
-    "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform != 'win32'",
     "python_full_version >= '3.12' and sys_platform == 'win32'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform != 'win32'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/82/77/d59ca6aa338bdd8d880234d15b7c466cb176e44502899a9df81ba2e13cd0/soupsieve-4.1.3.tar.gz", hash = "sha256:13f70186c8f40bf8d0ff7bbab09a18fb149600b465269207b5e5b588f55fda08", size = 181564, upload-time = "2026-11-20T12:58:27.613Z" }
@@ -3162,63 +3219,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz", hash = "sha256:b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c", size = 114540, upload-time = "2026-11-28T13:03:51.048Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d2/05/3f8e143f2180eb21ed5e28b3c319143960c797c68852744c4d9116480928/uvicorn-0.55.0-py3-none-any.whl", hash = "sha256:bee604c5af6e15fb0584913c632b222c09db1048c26fc05053203207c4b9e37d", size = 87457, upload-time = "2026-11-28T13:03:49.635Z" },
-]
-
-[[package]]
-name = "vayupulse"
-version = "1.0.0"
-source = { editable = "." }
-dependencies = [
-    { name = "dask", extra = ["dataframe"] },
-    { name = "imbalanced-learn" },
-    { name = "ipykernel" },
-    { name = "joblib" },
-    { name = "jupyter" },
-    { name = "matplotlib" },
-    { name = "mlflow" },
-    { name = "nbconvert" },
-    { name = "numpy" },
-    { name = "pandas" },
-    { name = "plotly" },
-    { name = "pyarrow" },
-    { name = "pytest" },
-    { name = "requests" },
-    { name = "scikit-learn" },
-    { name = "scipy" },
-    { name = "seaborn" },
-    { name = "setuptools" },
-    { name = "sqlalchemy" },
-    { name = "streamlit" },
-    { name = "umap-learn" },
-    { name = "weasyprint" },
-    { name = "ydata-profiling" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "dask", extras = ["dataframe"], specifier = ">=2024.8" },
-    { name = "imbalanced-learn", specifier = ">=0.12,<0.14" },
-    { name = "ipykernel", specifier = ">=6.29" },
-    { name = "joblib", specifier = ">=1.4" },
-    { name = "jupyter", specifier = ">=1.1" },
-    { name = "matplotlib", specifier = ">=3.9" },
-    { name = "mlflow", specifier = ">=2.16,<3.0" },
-    { name = "nbconvert", specifier = ">=7.16" },
-    { name = "numpy", specifier = ">=1.26,<2.2" },
-    { name = "pandas", specifier = ">=2.2,<2.3" },
-    { name = "plotly", specifier = ">=5.24" },
-    { name = "pyarrow", specifier = ">=17.0" },
-    { name = "pytest", specifier = ">=8.3" },
-    { name = "requests", specifier = ">=2.32" },
-    { name = "scikit-learn", specifier = ">=1.5,<1.7" },
-    { name = "scipy", specifier = ">=1.13,<1.16" },
-    { name = "seaborn", specifier = ">=0.13" },
-    { name = "setuptools", specifier = ">=70.0,<81.0" },
-    { name = "sqlalchemy", specifier = ">=2.0" },
-    { name = "streamlit", specifier = ">=1.39" },
-    { name = "umap-learn", specifier = ">=0.5.6" },
-    { name = "weasyprint", specifier = ">=62.0" },
-    { name = "ydata-profiling", specifier = ">=4.12" },
 ]
 
 [[package]]

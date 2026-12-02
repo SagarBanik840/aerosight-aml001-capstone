@@ -4,7 +4,7 @@ status: accepted
 
 # Dual-API Acquisition with Versioned Raw Snapshots and SQLite Storage
 
-We ingest telemetry from two free, zero-authentication REST APIs (`Open-Meteo Air Quality API` and `Open-Meteo Archive Weather API`) joined with a `Monitoring Station` metadata CSV, persist immutable versioned raw snapshots alongside `dataset_metadata.json` under `data/raw/`, and load/join the relational tables inside a local SQLite database (`data/processed/vayupulse.db`) via SQLAlchemy (`create_engine`, `df.to_sql()`, `pd.read_sql_query()`), falling back deterministically to the committed raw snapshot whenever offline. Live-only execution risks failing during offline faculty grading or external API rate-limiting, whereas static CSVs alone would omit Unit 1's REST API ingestion (`requests`, status code checks, `pd.json_normalize()`) and SQL integration requirements.
+We ingest telemetry from two free, zero-authentication REST APIs (`Open-Meteo Air Quality API` and `Open-Meteo Archive Weather API`) joined with a `Monitoring Station` metadata CSV, persist immutable versioned raw snapshots alongside `dataset_metadata.json` under `data/raw/`, and load/join the relational tables inside a local SQLite database (`data/processed/aerosight.db`) via SQLAlchemy (`create_engine`, `df.to_sql()`, `pd.read_sql_query()`), falling back deterministically to the committed raw snapshot whenever offline. Live-only execution risks failing during offline faculty grading or external API rate-limiting, whereas static CSVs alone would omit Unit 1's REST API ingestion (`requests`, status code checks, `pd.json_normalize()`) and SQL integration requirements.
 
 ## Considered Options
 

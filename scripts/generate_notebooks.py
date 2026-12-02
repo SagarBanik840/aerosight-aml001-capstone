@@ -25,7 +25,7 @@ def build_notebook_1() -> Path:
         _md(
             """
 # Unit 1 — Data Acquisition, Cleaning, SQLite Integration & Quality Validation
-**Platform:** `VayuPulse` — Indian Metro Air Quality & 6-Hour Severe Smog Early-Warning Platform  
+**Platform:** `AeroSight` — Indian Metro Air Quality & 6-Hour Severe Smog Early-Warning Platform  
 **Author:** Sagar Banik | **Roll No:** `2601060038` | **Programme:** BCA (AI & DS) Sem I, KRMU Gurugram  
 **Course:** `AML001` — Data Handling, Visualization & Feature Engineering (Sessions 1–12)
             """
@@ -35,9 +35,9 @@ def build_notebook_1() -> Path:
 import json
 import pandas as pd
 from sqlalchemy import create_engine
-from vayupulse.config import DATA_PROCESSED_DIR, DATA_RAW_DIR
-from vayupulse.ingest import DataToolkit
-from vayupulse.validate import build_quarantine_payload, clean_observations, validate_dataset
+from aerosight.config import DATA_PROCESSED_DIR, DATA_RAW_DIR
+from aerosight.ingest import DataToolkit
+from aerosight.validate import build_quarantine_payload, clean_observations, validate_dataset
             """
         ),
         _md("## 1. Dual REST API & Metadata Acquisition + SQLite Relational Join (Sessions 2–4, 12)"),
@@ -55,7 +55,7 @@ display(stations_df)
         ),
         _code(
             """
-engine = create_engine(f"sqlite:///{DATA_PROCESSED_DIR / 'vayupulse.db'}")
+engine = create_engine(f"sqlite:///{DATA_PROCESSED_DIR / 'aerosight.db'}")
 sql_sample = pd.read_sql_query(
     \"\"\"
     SELECT station_name, COUNT(*) AS hours, ROUND(AVG(us_aqi), 1) AS mean_aqi, MAX(us_aqi) AS max_aqi
@@ -103,7 +103,7 @@ print("Quarantine Cleaning Summary:", json.dumps({k: v for k, v in quarantine_st
         _md(
             """
 ### Unit 1 Observations
-1. **Live + Reproducible Acquisition (ADR-0002):** `52,416` real hourly observations (`8,736` hours × `6` stations across Dec 2025 – Nov 2026) merged cleanly inside `vayupulse.db` alongside `100` live Indian air-quality news bulletins.
+1. **Live + Reproducible Acquisition (ADR-0002):** `52,416` real hourly observations (`8,736` hours × `6` stations across Dec 2025 – Nov 2026) merged cleanly inside `aerosight.db` alongside `100` live Indian air-quality news bulletins.
 2. **Physical Extremes Preserved:** Gurugram dust/smog peaks reach `us_aqi = 2,361` (`is_extreme_aqi_event`); IQR (`1.5×`) flags broad heavy tails (`~8.7%` of AQI rows), whereas Z-Score (`|Z| > 3`) isolates only extreme catastrophic spikes (`~1.2%`) because extreme values inflate `std`. We retain real hazardous events instead of deleting them.
 3. **Quarantine Verification:** Injecting missing values, duplicate `(station_id, observed_at)`, `" gurugram  "` whitespace/casing errors, `"Free"` string in `pm2_5`, negative `-15.0` in `pm10`, and `"Mars"` triggered failures across completeness, consistency, validity, and uniqueness, and `clean_observations(..., drop_invalid=True)` isolated every defect cleanly.
             """
@@ -120,7 +120,7 @@ def build_notebook_2() -> Path:
         _md(
             """
 # Unit 2 — Exploratory Data Analysis, Time-Series Visualization & Ethical Dashboards
-**Platform:** `VayuPulse` — Indian Metro Air Quality & 6-Hour Severe Smog Early-Warning Platform  
+**Platform:** `AeroSight` — Indian Metro Air Quality & 6-Hour Severe Smog Early-Warning Platform  
 **Author:** Sagar Banik | **Roll No:** `2601060038` | **Programme:** BCA (AI & DS) Sem I, KRMU Gurugram  
 **Course:** `AML001` — Data Handling, Visualization & Feature Engineering (Sessions 13–24)
             """
@@ -132,8 +132,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 from IPython.display import Image, display
-from vayupulse.config import DATA_PROCESSED_DIR, FIGURES_DIR, REPORTS_DIR, STATION_COLORS
-from vayupulse.eda_dashboard import DashboardBuilder
+from aerosight.config import DATA_PROCESSED_DIR, FIGURES_DIR, REPORTS_DIR, STATION_COLORS
+from aerosight.eda_dashboard import DashboardBuilder
             """
         ),
         _md("## 1. Univariate, Bivariate & Multivariate Statistical Exploration (Sessions 13–14)"),
@@ -171,7 +171,7 @@ for fname in [
         _code(
             """
 profile_html = REPORTS_DIR / "ydata_profile_report.html"
-dash_html = REPORTS_DIR / "vayupulse_dashboard.html"
+dash_html = REPORTS_DIR / "aerosight_dashboard.html"
 print(f"ydata-profiling report: {profile_html.name} ({profile_html.stat().st_size / 1024:.1f} KB)")
 print(f"Plotly HTML dashboard: {dash_html.name} ({dash_html.stat().st_size / (1024*1024):.2f} MB)")
 print("\\nPearson Correlation with us_aqi:")
@@ -198,7 +198,7 @@ def build_notebook_3() -> Path:
         _md(
             """
 # Unit 3 — Feature Engineering, Mathematical Transforms, RSS TF-IDF & Train-Only SMOTE
-**Platform:** `VayuPulse` — Indian Metro Air Quality & 6-Hour Severe Smog Early-Warning Platform  
+**Platform:** `AeroSight` — Indian Metro Air Quality & 6-Hour Severe Smog Early-Warning Platform  
 **Author:** Sagar Banik | **Roll No:** `2601060038` | **Programme:** BCA (AI & DS) Sem I, KRMU Gurugram  
 **Course:** `AML001` — Data Handling, Visualization & Feature Engineering (Sessions 25–35)
             """
@@ -208,7 +208,7 @@ def build_notebook_3() -> Path:
 import json
 import pandas as pd
 from IPython.display import Image, display
-from vayupulse.config import DATA_ML_DIR, FIGURES_DIR, REPORTS_DIR, TARGET_COL
+from aerosight.config import DATA_ML_DIR, FIGURES_DIR, REPORTS_DIR, TARGET_COL
             """
         ),
         _md("## 1. Domain, Datetime & Past-Only Temporal Features + Chronological Split (Sessions 25, 29, 30)"),
@@ -275,7 +275,7 @@ def build_notebook_4() -> Path:
         _md(
             """
 # Unit 4 — Feature Selection, PCA/t-SNE/UMAP, MLflow Tracking, Joblib & 1M-Row Dask Benchmark
-**Platform:** `VayuPulse` — Indian Metro Air Quality & 6-Hour Severe Smog Early-Warning Platform  
+**Platform:** `AeroSight` — Indian Metro Air Quality & 6-Hour Severe Smog Early-Warning Platform  
 **Author:** Sagar Banik | **Roll No:** `2601060038` | **Programme:** BCA (AI & DS) Sem I, KRMU Gurugram  
 **Course:** `AML001` — Data Handling, Visualization & Feature Engineering (Sessions 36–45 + Lab 4)
             """
@@ -287,7 +287,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from IPython.display import Image, display
-from vayupulse.config import CATEGORICAL_FEATURES, DATA_ML_DIR, FIGURES_DIR, MODELS_DIR, NUMERIC_FEATURES, REPORTS_DIR
+from aerosight.config import CATEGORICAL_FEATURES, DATA_ML_DIR, FIGURES_DIR, MODELS_DIR, NUMERIC_FEATURES, REPORTS_DIR
             """
         ),
         _md("## 1. Feature Selection: Filter, Wrapper (RFE) & Embedded Random Forest (Sessions 36–39)"),

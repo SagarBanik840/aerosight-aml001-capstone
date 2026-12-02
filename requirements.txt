@@ -95,7 +95,7 @@ cycler==0.12.1
 dacite==1.9.3
     # via ydata-profiling
 dask==2026.11.0
-    # via vayupulse
+    # via aerosight
 databricks-sdk==0.171.0
     # via mlflow-skinny
 debugpy==1.8.22
@@ -159,7 +159,7 @@ imagehash==4.3.2
     #   visions
     #   ydata-profiling
 imbalanced-learn==0.13.0
-    # via vayupulse
+    # via aerosight
 importlib-metadata==8.9.0
     # via
     #   dask
@@ -173,7 +173,7 @@ ipykernel==7.4.0
     #   jupyter
     #   jupyter-console
     #   jupyterlab
-    #   vayupulse
+    #   aerosight
 ipython==9.19.1
     # via
     #   ipykernel
@@ -208,7 +208,7 @@ joblib==1.6.0
     #   phik
     #   pynndescent
     #   scikit-learn
-    #   vayupulse
+    #   aerosight
 json5==0.17.3
     # via jupyterlab-server
 jsonpointer==3.12
@@ -222,7 +222,7 @@ jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
     # via jsonschema
 jupyter==1.1.1
-    # via vayupulse
+    # via aerosight
 jupyter-builder==1.3.1
     # via
     #   jupyterlab
@@ -297,7 +297,7 @@ matplotlib==3.10.0
     #   mlflow
     #   phik
     #   seaborn
-    #   vayupulse
+    #   aerosight
     #   wordcloud
     #   ydata-profiling
 matplotlib-inline==0.2.2
@@ -309,7 +309,7 @@ minify-html==0.18.1
 mistune==3.4.0
     # via nbconvert
 mlflow==2.22.5
-    # via vayupulse
+    # via aerosight
 mlflow-skinny==2.22.5
     # via mlflow
 multimethod==1.12
@@ -327,7 +327,7 @@ nbconvert==7.17.2
     # via
     #   jupyter
     #   jupyter-server
-    #   vayupulse
+    #   aerosight
 nbformat==5.11.1
     # via
     #   jupyter-server
@@ -371,7 +371,7 @@ numpy==2.1.3
     #   statsmodels
     #   streamlit
     #   umap-learn
-    #   vayupulse
+    #   aerosight
     #   visions
     #   wordcloud
     #   ydata-profiling
@@ -414,7 +414,7 @@ pandas==2.2.3
     #   seaborn
     #   statsmodels
     #   streamlit
-    #   vayupulse
+    #   aerosight
     #   visions
     #   ydata-profiling
 pandocfilters==1.5.1
@@ -440,7 +440,7 @@ pillow==13.0.0
 platformdirs==4.14.9
     # via jupyter-core
 plotly==7.2.0
-    # via vayupulse
+    # via aerosight
 pluggy==1.7.0
     # via pytest
 prometheus-client==0.26.0
@@ -471,7 +471,7 @@ pyarrow==19.0.1
     #   dask
     #   mlflow
     #   streamlit
-    #   vayupulse
+    #   aerosight
 pyasn1==0.6.5
     # via pyasn1-modules
 pyasn1-modules==0.4.2
@@ -503,7 +503,7 @@ pyparsing==3.3.3
 pyphen==0.18.1
     # via weasyprint
 pytest==9.2.0
-    # via vayupulse
+    # via aerosight
 python-dateutil==4.0.0
     # via
     #   arrow
@@ -551,7 +551,7 @@ requests==2.34.2
     #   jupyterlab-server
     #   mlflow-skinny
     #   streamlit
-    #   vayupulse
+    #   aerosight
     #   ydata-profiling
 rfc3339-validator==0.1.4
     # via
@@ -574,7 +574,7 @@ scikit-learn==1.6.1
     #   pynndescent
     #   sklearn-compat
     #   umap-learn
-    #   vayupulse
+    #   aerosight
 scipy==1.15.3
     # via
     #   formulaic
@@ -586,16 +586,16 @@ scipy==1.15.3
     #   scikit-learn
     #   statsmodels
     #   umap-learn
-    #   vayupulse
+    #   aerosight
     #   ydata-profiling
 seaborn==0.13.2
     # via
-    #   vayupulse
+    #   aerosight
     #   ydata-profiling
 send2trash==2.2.0
     # via jupyter-server
 setuptools==80.10.2
-    # via vayupulse
+    # via aerosight
 six==1.17.0
     # via rfc3339-validator
 sklearn-compat==0.1.6
@@ -610,7 +610,7 @@ sqlalchemy==2.1.9
     # via
     #   alembic
     #   mlflow
-    #   vayupulse
+    #   aerosight
 sqlparse==0.6.1
     # via mlflow-skinny
 stack-data==0.6.3
@@ -622,7 +622,7 @@ starlette==1.10.0
 statsmodels==0.15.0
     # via ydata-profiling
 streamlit==1.67.0
-    # via vayupulse
+    # via aerosight
 terminado==0.18.1
     # via
     #   jupyter-server
@@ -706,7 +706,7 @@ tzdata==2026.6
     #   pandas
     #   python-dateutil
 umap-learn==0.6.0
-    # via vayupulse
+    # via aerosight
 uri-template==1.3.0
     # via jsonschema
 urllib3==2.8.0
@@ -727,7 +727,7 @@ watchdog==7.1.1 ; sys_platform != 'darwin'
 wcwidth==0.9.5
     # via prompt-toolkit
 weasyprint==70.0
-    # via vayupulse
+    # via aerosight
 webcolors==25.10.0
     # via jsonschema
 webencodings==0.6.1
@@ -749,7 +749,7 @@ wordcloud==1.9.6
 wrapt==2.5.2
     # via formulaic
 ydata-profiling==4.18.4
-    # via vayupulse
+    # via aerosight
 zipp==4.1.2
     # via importlib-metadata
 zopfli==0.4.3

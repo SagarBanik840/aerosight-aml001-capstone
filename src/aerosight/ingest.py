@@ -13,7 +13,7 @@ import pandas as pd
 import requests
 from sqlalchemy import create_engine, text
 
-from vayupulse.config import (
+from aerosight.config import (
     AIR_QUALITY_API_URL,
     AQ_VARS,
     DATA_PROCESSED_DIR,
@@ -34,7 +34,7 @@ def _request_with_retry(
     retries: int = 3,
 ) -> requests.Response:
     """Execute an HTTP GET request with explicit status-code validation and retry backoff."""
-    headers = {"User-Agent": "VayuPulse-AML001-Capstone/1.0"}
+    headers = {"User-Agent": "AeroSight-AML001-Capstone/1.0"}
     last_exc: Exception | None = None
     for attempt in range(1, retries + 1):
         try:
@@ -79,7 +79,7 @@ class DataToolkit:
         self.end_date = end_date
         self.raw_dir.mkdir(parents=True, exist_ok=True)
         self.processed_dir.mkdir(parents=True, exist_ok=True)
-        self.db_path = self.processed_dir / "vayupulse.db"
+        self.db_path = self.processed_dir / "aerosight.db"
         self.engine = create_engine(f"sqlite:///{self.db_path}")
         self.stations_df: pd.DataFrame | None = None
         self.aq_df: pd.DataFrame | None = None
@@ -241,7 +241,7 @@ class DataToolkit:
         merged_df.to_sql("hourly_observations", self.engine, if_exists="replace", index=False)
 
         metadata = {
-            "project": "VayuPulse",
+            "project": "AeroSight",
             "version": "v1",
             "generated_utc": datetime.now(timezone.utc).isoformat(),
             "date_window": {"start": self.start_date, "end": self.end_date},

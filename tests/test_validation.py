@@ -4,8 +4,8 @@ import sqlite3
 
 import pandas as pd
 
-from vayupulse.config import DATA_PROCESSED_DIR, EXPECTED_HOURS_PER_STATION, STATIONS
-from vayupulse.validate import build_quarantine_payload, clean_observations, validate_dataset
+from aerosight.config import DATA_PROCESSED_DIR, EXPECTED_HOURS_PER_STATION, STATIONS
+from aerosight.validate import build_quarantine_payload, clean_observations, validate_dataset
 
 
 def test_clean_observations_passes_all_6_quality_gates() -> None:
@@ -23,7 +23,7 @@ def test_clean_observations_passes_all_6_quality_gates() -> None:
 
 
 def test_sqlite_relational_store_integrity() -> None:
-    db_path = DATA_PROCESSED_DIR / "vayupulse.db"
+    db_path = DATA_PROCESSED_DIR / "aerosight.db"
     assert db_path.exists(), f"Missing SQLite DB at {db_path}"
 
     with sqlite3.connect(db_path) as conn:

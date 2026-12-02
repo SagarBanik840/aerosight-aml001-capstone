@@ -6,7 +6,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from vayupulse.config import CATEGORICAL_FEATURES, DATA_ML_DIR, MODELS_DIR, NUMERIC_FEATURES
+from aerosight.config import CATEGORICAL_FEATURES, DATA_ML_DIR, MODELS_DIR, NUMERIC_FEATURES
 
 
 def test_joblib_pipeline_reload_parity_and_bounds() -> None:

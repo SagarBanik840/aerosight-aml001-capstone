@@ -1,4 +1,4 @@
-"""Unified CLI entrypoint for VayuPulse end-to-end execution."""
+"""Unified CLI entrypoint for AeroSight end-to-end execution."""
 
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ import sys
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="vayupulse",
-        description="VayuPulse — Indian Metro Air Quality & 6-Hour Severe Smog Early-Warning CLI",
+        prog="aerosight",
+        description="AeroSight — Indian Metro Air Quality & 6-Hour Severe Smog Early-Warning CLI",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -34,36 +34,36 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "ingest":
-        from vayupulse.validate import run_unit1_pipeline
+        from aerosight.validate import run_unit1_pipeline
 
         out = run_unit1_pipeline(refresh_live=args.refresh_live)
         print(json.dumps({"unit1_quality_gate_passed": out["quality_gate"]["all_passed"], "rows": out["cleaning_stats"]["rows_out"]}, indent=2))
     elif args.command == "eda":
-        from vayupulse.eda_dashboard import run_unit2_pipeline
+        from aerosight.eda_dashboard import run_unit2_pipeline
 
         out = run_unit2_pipeline(run_profiling=not args.skip_profiling)
         print(json.dumps({"unit2_figures": len(out["figures"]), "dashboard": out["dashboard_path"]}, indent=2))
     elif args.command == "features":
-        from vayupulse.features import run_unit3_pipeline
+        from aerosight.features import run_unit3_pipeline
 
         out = run_unit3_pipeline()
         print(json.dumps({"train_rows": out["train_rows"], "test_rows": out["test_rows"], "cutoff": out["cutoff_timestamp"]}, indent=2))
     elif args.command == "train":
-        from vayupulse.modeling import run_unit4_modeling
+        from aerosight.modeling import run_unit4_modeling
 
         out = run_unit4_modeling()
         print(json.dumps({"champion": out["champion"]["champion_run_name"], "metrics": out["champion"]["test_metrics"]}, indent=2))
     elif args.command == "benchmark-dask":
-        from vayupulse.scalability_dask import run_dask_benchmark
+        from aerosight.scalability_dask import run_dask_benchmark
 
         out = run_dask_benchmark(target_rows=args.rows)
         print(json.dumps(out["summary"], indent=2))
     elif args.command == "run-all":
-        from vayupulse.eda_dashboard import run_unit2_pipeline
-        from vayupulse.features import run_unit3_pipeline
-        from vayupulse.modeling import run_unit4_modeling
-        from vayupulse.scalability_dask import run_dask_benchmark
-        from vayupulse.validate import run_unit1_pipeline
+        from aerosight.eda_dashboard import run_unit2_pipeline
+        from aerosight.features import run_unit3_pipeline
+        from aerosight.modeling import run_unit4_modeling
+        from aerosight.scalability_dask import run_dask_benchmark
+        from aerosight.validate import run_unit1_pipeline
 
         u1 = run_unit1_pipeline(refresh_live=args.refresh_live)
         print(f"[1/5] Unit 1 complete: {u1['cleaning_stats']['rows_out']} rows | gate={u1['quality_gate']['all_passed']}")

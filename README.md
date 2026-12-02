@@ -1,18 +1,18 @@
-# VayuPulse — Indian Metro Air Quality & 6-Hour Severe Smog Early-Warning Platform
+# AeroSight — Indian Metro Air Quality & 6-Hour Severe Smog Early-Warning Platform
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.6.1-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![MLflow](https://img.shields.io/badge/MLflow-2.22.5-0194E2?logo=mlflow&logoColor=white)](https://mlflow.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Interactive%20App-FF4B4B?logo=streamlit&logoColor=white)](app.py)
-[![Dask](https://img.shields.io/badge/Dask-1M%20Row%20Scale%20Test-FDA061?logo=dask&logoColor=white)](src/vayupulse/scalability_dask.py)
+[![Dask](https://img.shields.io/badge/Dask-1M%20Row%20Scale%20Test-FDA061?logo=dask&logoColor=white)](src/aerosight/scalability_dask.py)
 [![Tests](https://img.shields.io/badge/pytest-13%2F13%20passing-2EA44F?logo=pytest&logoColor=white)](tests/)
 
 > **Data Handling, Visualization & Feature Engineering (`AML001`) — Semester I Capstone Project**  
 > **Author:** Sagar Banik (`2601060038`) · BCA (AI & Data Science), K. R. Mangalam University (KRMU), Gurugram  
 > **Instructor:** Aarti Sharma · **Coordinator:** Aman Kumar  
-> **Capstone Report:** [VayuPulse_Capstone_Report_2601060038_Sagar.pdf](reports/VayuPulse_Capstone_Report_2601060038_Sagar.pdf)
+> **Capstone Report:** [AeroSight_Capstone_Report_2601060038_Sagar.pdf](reports/AeroSight_Capstone_Report_2601060038_Sagar.pdf)
 
-**VayuPulse** is a reproducible, end-to-end data-engineering, visual storytelling, feature-engineering, and machine-learning pipeline that forecasts whether any of six Indian metropolitan monitoring stations (**Gurugram, Delhi, Mumbai, Bengaluru, Pune, Kolkata**) will cross hazardous **US AQI ≥ 200** six hours ahead (`t + 6h`).
+**AeroSight** is a reproducible, end-to-end data-engineering, visual storytelling, feature-engineering, and machine-learning pipeline that forecasts whether any of six Indian metropolitan monitoring stations (**Gurugram, Delhi, Mumbai, Bengaluru, Pune, Kolkata**) will cross hazardous **US AQI ≥ 200** six hours ahead (`t + 6h`).
 
 ---
 
@@ -38,7 +38,7 @@
 | **Chronological Split ([ADR-0001](docs/adr/0001-chronological-split-and-train-only-smote.md))** | **41,784** Train (`18.23%` positive, `< 2026-09-18 04:00`) / **10,452** Test (`15.39%` positive, `≥ 2026-09-18 04:00`) — zero temporal leakage |
 | **Champion Pipeline (`MLflow`)** | **`07_rf_smote_embedded`** (`31` selected features): **F1 = 0.8786**, **PR-AUC = 0.9435**, **ROC-AUC = 0.9872**, **Recall = 0.9043**, **Precision = 0.8544** |
 | **Serialized Production Model** | [`models/champion_pipeline.joblib`](models/champion_pipeline.joblib) (**6.02 MB**), verified reload parity & unseen-station tolerance |
-| **1M-Row Scalability (`Dask`)** | 8 partitioned CSVs (`91.26 MB`): Pandas eager **0.738 s** (`160.68 MB` peak RAM) vs. Dask lazy `.compute()` **3.051 s** (`327.69 MB`), exact numerical parity |
+| **1M-Row Scalability (`Dask`)** | 8 partitioned CSVs (`91.26 MB`): Pandas eager **0.731 s** (`160.69 MB` peak RAM) vs. Dask lazy `.compute()` **2.973 s** (`315.22 MB`), exact numerical parity |
 | **Automated Verification (`pytest`)** | **13 / 13 tests passing** covering validation gates, leakage guards, serialization parity, and end-to-end artifacts |
 
 ---
@@ -134,10 +134,10 @@ All 8 runs were evaluated on the held-out chronological test set (`10,452` rows,
 
 | Unit | Core Topics Covered | Production Module | Executed Notebook |
 |---|---|---|---|
-| **Unit I** | Dual REST API + RSS acquisition, SQLite persistence, 6-dimension data quality gates, IQR & Z-score outlier quarantine | [`ingest.py`](src/vayupulse/ingest.py), [`validate.py`](src/vayupulse/validate.py) | [`01_unit1_acquisition_cleaning_validation.ipynb`](notebooks/01_unit1_acquisition_cleaning_validation.ipynb) |
-| **Unit II** | Statistical EDA, `ydata-profiling`, Matplotlib/Seaborn storytelling, interactive Plotly dashboard, Streamlit BI app | [`eda_dashboard.py`](src/vayupulse/eda_dashboard.py), [`app.py`](app.py) | [`02_unit2_eda_visualization_dashboard.ipynb`](notebooks/02_unit2_eda_visualization_dashboard.ipynb) |
-| **Unit III** | Domain atmospheric ratios, cyclical `.dt` & lag/rolling features, skewness transforms, RSS TF-IDF NLP, train-only SMOTE | [`features.py`](src/vayupulse/features.py) | [`03_unit3_feature_engineering_text_imbalance.ipynb`](notebooks/03_unit3_feature_engineering_text_imbalance.ipynb) |
-| **Unit IV** | Filter/Wrapper/Embedded feature selection, PCA/t-SNE/UMAP projections, 8-run MLflow tracking, `joblib` serialization, 1M-row Dask benchmark | [`modeling.py`](src/vayupulse/modeling.py), [`scalability_dask.py`](src/vayupulse/scalability_dask.py) | [`04_unit4_selection_pipelines_mlflow_dask.ipynb`](notebooks/04_unit4_selection_pipelines_mlflow_dask.ipynb) |
+| **Unit I** | Dual REST API + RSS acquisition, SQLite persistence, 6-dimension data quality gates, IQR & Z-score outlier quarantine | [`ingest.py`](src/aerosight/ingest.py), [`validate.py`](src/aerosight/validate.py) | [`01_unit1_acquisition_cleaning_validation.ipynb`](notebooks/01_unit1_acquisition_cleaning_validation.ipynb) |
+| **Unit II** | Statistical EDA, `ydata-profiling`, Matplotlib/Seaborn storytelling, interactive Plotly dashboard, Streamlit BI app | [`eda_dashboard.py`](src/aerosight/eda_dashboard.py), [`app.py`](app.py) | [`02_unit2_eda_visualization_dashboard.ipynb`](notebooks/02_unit2_eda_visualization_dashboard.ipynb) |
+| **Unit III** | Domain atmospheric ratios, cyclical `.dt` & lag/rolling features, skewness transforms, RSS TF-IDF NLP, train-only SMOTE | [`features.py`](src/aerosight/features.py) | [`03_unit3_feature_engineering_text_imbalance.ipynb`](notebooks/03_unit3_feature_engineering_text_imbalance.ipynb) |
+| **Unit IV** | Filter/Wrapper/Embedded feature selection, PCA/t-SNE/UMAP projections, 8-run MLflow tracking, `joblib` serialization, 1M-row Dask benchmark | [`modeling.py`](src/aerosight/modeling.py), [`scalability_dask.py`](src/aerosight/scalability_dask.py) | [`04_unit4_selection_pipelines_mlflow_dask.ipynb`](notebooks/04_unit4_selection_pipelines_mlflow_dask.ipynb) |
 
 ---
 
@@ -162,7 +162,7 @@ pip install -e . --no-deps
 ### 2. Run the Full Reproducible Pipeline
 ```bash
 # Reproduces all stages from committed offline snapshots (no API keys required)
-uv run python -m vayupulse.cli run-all
+uv run python -m aerosight.cli run-all
 ```
 - Add `--refresh-live` to pull fresh data from Open-Meteo and Google News India RSS.
 - Add `--skip-profiling` to skip regenerating `reports/ydata_profile_report.html`.
@@ -175,7 +175,7 @@ uv run streamlit run app.py
 # Inspect all 8 MLflow runs locally (after running the pipeline)
 uv run mlflow ui --backend-store-uri file:./mlruns
 ```
-- **Standalone Plotly Dashboard:** open [`reports/vayupulse_dashboard.html`](reports/vayupulse_dashboard.html) in a browser.
+- **Standalone Plotly Dashboard:** open [`reports/aerosight_dashboard.html`](reports/aerosight_dashboard.html) in a browser.
 - **Automated EDA Profile:** open [`reports/ydata_profile_report.html`](reports/ydata_profile_report.html) in a browser.
 
 ### 4. Run Automated Tests
@@ -191,7 +191,7 @@ Clone this repository in Colab, install dependencies (`!pip install -r requireme
 ## Repository Structure
 
 ```text
-vayupulse-aml001-capstone/
+aerosight-aml001-capstone/
 ├── README.md
 ├── pyproject.toml                   # Package metadata & uv dependency spec
 ├── requirements.txt                 # Exported pip requirements (Colab / venv)
@@ -199,9 +199,9 @@ vayupulse-aml001-capstone/
 ├── docs/adr/                        # Architectural Decision Records (ADR-0001..0003)
 ├── data/
 │   ├── raw/                         # Immutable Open-Meteo & RSS snapshots + stations.csv
-│   ├── processed/                   # vayupulse.db (SQLite), cleaned parquet, quality report JSON
+│   ├── processed/                   # aerosight.db (SQLite), cleaned parquet, quality report JSON
 │   └── ml_ready/                    # Chronological train/test parquets + rss_tfidf_top_terms.csv
-├── src/vayupulse/                   # Modular package (ingest, validate, eda, features, modeling, dask, cli)
+├── src/aerosight/                   # Modular package (ingest, validate, eda, features, modeling, dask, cli)
 ├── notebooks/                       # 4 executed Unit I–IV Jupyter notebooks
 ├── models/                          # champion_pipeline.joblib (6.02 MB) + model_card.json
 ├── reports/                         # Capstone PDF, Plotly/ydata HTML, 16 PNG figures, benchmark CSVs
